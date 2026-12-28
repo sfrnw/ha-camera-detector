@@ -1,0 +1,83 @@
+name: Local Camera Detector
+version: "2.0.0"
+slug: camera_detector
+description: Lightweight local person, pet, and object detection on RTSP cameras using YOLOX + ONNX Runtime CPU — no NVR or MQTT required.
+url: https://github.com/sfrnw/ha-camera-detector
+arch:
+  - aarch64
+  - amd64
+startup: application
+boot: auto
+init: true
+homeassistant_api: true
+services:
+  - mqtt:want
+map:
+  - type: media
+    read_only: false
+options:
+  model: yolox_tiny
+  threads: 2
+  publish_states: true
+  publish_events: true
+  event_name: camera_detector
+  off_delay_seconds: 15
+  save_snapshots: true
+  snapshot_dir: /media/camera/detector
+  mqtt_discovery: false
+  cameras:
+    - name: living_room
+      url: ""
+      username: ""
+      password: ""
+      classes:
+        - person
+        - cat
+      thresholds:
+        person: 0.55
+        cat: 0.45
+      class_aliases: {}
+      pet_person_disambiguation: true
+      filter_edge_blobs: true
+      max_person_area_ratio: 0.55
+      min_area_ratio: 0.002
+      include_zones: []
+      exclude_zones: []
+schema:
+  model: list(yolox_nano|yolox_tiny|yolox_s)
+  threads: int(1,8)
+  publish_states: bool
+  publish_events: bool
+  event_name: str
+  off_delay_seconds: int(3,300)
+  save_snapshots: bool
+  snapshot_dir: str
+  mqtt_discovery: bool
+  cameras:
+    - name: str
+      url: str
+      username: str?
+      password: password?
+      classes:
+        - str
+      thresholds:
+        person: float(0.15,0.95)?
+        cat: float(0.15,0.95)?
+        dog: float(0.15,0.95)?
+        car: float(0.15,0.95)?
+        bicycle: float(0.15,0.95)?
+        motorcycle: float(0.15,0.95)?
+        bird: float(0.15,0.95)?
+      class_aliases:
+        dog: str?
+        cat: str?
+        truck: str?
+        bus: str?
+      pet_person_disambiguation: bool?
+      filter_edge_blobs: bool?
+      max_person_area_ratio: float(0.2,1.0)?
+      min_area_ratio: float(0.0,0.2)?
+      include_zones:
+        - str
+      exclude_zones:
+        - str
