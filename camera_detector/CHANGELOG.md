@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1
+
+- Added optional `min_person_height_ratio` per-camera filter (default `0.0`, disabled) to suppress small distant pets or hanging coats on low-mounted cameras without affecting high mounts.
+- Improved PTZ pan immunity: lowered global motion threshold (`0.55` -> `0.45`) and cleared confirmation history on global scene changes.
+- Tightened bottom-edge blob rejection (`aspect < 1.15`, `height < 35%`).
+
 ## 2.0.0
 
 - Multi-camera support sharing a single thread-safe ONNX Runtime session.

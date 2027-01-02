@@ -49,6 +49,7 @@ def load_camera_configs(options: dict[str, Any]) -> list[CameraConfig]:
         aliases = {k.lower(): str(v).strip().lower() for k, v in (entry.get("class_aliases") or {}).items() if v}
         filters = FilterConfig(
             min_area_ratio=float(entry.get("min_area_ratio", 0.002)),
+            min_person_height_ratio=float(entry.get("min_person_height_ratio", 0.0)),
             max_person_area_ratio=float(entry.get("max_person_area_ratio", 0.55)),
             filter_edge_blobs=bool(entry.get("filter_edge_blobs", True)),
             pet_person_disambiguation=bool(entry.get("pet_person_disambiguation", True)),

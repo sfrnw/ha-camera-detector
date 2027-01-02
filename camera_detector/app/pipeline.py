@@ -96,6 +96,8 @@ class FrameDetector:
         if motion.is_global_change:
             # Camera panned or full-room lighting flipped — pause briefly while background adapts
             self.settle_until = now + self.config.global_settle_seconds
+            for history in self.seen.values():
+                history.clear()
             return {}
 
         if motion.changed_ratio > 0.0008:

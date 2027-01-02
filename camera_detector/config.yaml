@@ -1,5 +1,5 @@
 name: Local Camera Detector
-version: "2.0.0"
+version: "2.0.1"
 slug: camera_detector
 description: Lightweight local person, pet, and object detection on RTSP cameras using YOLOX + ONNX Runtime CPU — no NVR or MQTT required.
 url: https://github.com/sfrnw/ha-camera-detector
@@ -39,6 +39,7 @@ options:
       class_aliases: {}
       pet_person_disambiguation: true
       filter_edge_blobs: true
+      min_person_height_ratio: 0.0
       max_person_area_ratio: 0.55
       min_area_ratio: 0.002
       include_zones: []
@@ -75,6 +76,7 @@ schema:
         bus: str?
       pet_person_disambiguation: bool?
       filter_edge_blobs: bool?
+      min_person_height_ratio: float(0.0,0.8)?
       max_person_area_ratio: float(0.2,1.0)?
       min_area_ratio: float(0.0,0.2)?
       include_zones:

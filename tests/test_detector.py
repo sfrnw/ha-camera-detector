@@ -54,6 +54,11 @@ def test_mount_agnostic_person_geometry():
     assert not is_valid_person_geometry((352, 301, 450, 358), 640, 360, cfg)
     # False alarm 20:28: cat sniffing lens in dark (65% of entire frame, wide aspect 0.83)
     assert not is_valid_person_geometry((208, 1, 635, 354), 640, 360, cfg)
+    # Optional min_person_height_ratio rejects distant cats and hanging coats (~96-122px)
+    cfg_h = FilterConfig(min_person_height_ratio=0.34)
+    assert not is_valid_person_geometry((295, 1, 339, 97), 640, 360, cfg_h)
+    assert not is_valid_person_geometry((193, 85, 233, 183), 640, 360, cfg_h)
+    assert is_valid_person_geometry((372, 0, 418, 127), 640, 360, cfg_h)
 
 
 def test_pet_person_disambiguation_works_at_any_height():

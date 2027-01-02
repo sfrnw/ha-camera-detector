@@ -23,7 +23,7 @@ class MotionGate:
         height: int = 180,
         diff_threshold: int = 12,
         alpha: float = 0.08,
-        global_change_threshold: float = 0.55,
+        global_change_threshold: float = 0.45,
     ) -> None:
         self.width = width
         self.height = height

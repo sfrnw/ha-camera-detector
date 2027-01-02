@@ -14,6 +14,7 @@ class FilterConfig:
     """Per-camera filtering options designed to work across ceiling, wall, and shelf mounts."""
 
     min_area_ratio: float = 0.002
+    min_person_height_ratio: float = 0.0
     max_person_area_ratio: float = 0.55
     filter_edge_blobs: bool = True
     pet_person_disambiguation: bool = True
@@ -93,6 +94,8 @@ def is_valid_person_geometry(
     area_ratio = (bw * bh) / frame_area
     aspect = bh / bw  # >1.0 means taller than wide
 
+    if cfg.min_person_height_ratio > 0.0 and (bh / max(1, frame_h)) < cfg.min_person_height_ratio:
+        return False
     if area_ratio > cfg.max_person_area_ratio:
         return False
     if area_ratio > 0.45 and aspect < 1.0:
@@ -100,7 +103,7 @@ def is_valid_person_geometry(
 
     if cfg.filter_edge_blobs:
         touches_bottom = box[3] >= 0.96 * frame_h
-        is_flat_and_small = aspect < 0.85 and (bh / max(1, frame_h)) < 0.30
+        is_flat_and_small = aspect < 1.15 and (bh / max(1, frame_h)) < 0.35
         if touches_bottom and is_flat_and_small:
             return False
 
